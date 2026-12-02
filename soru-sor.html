@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ask Me - Soru sor, cevap bul. Yazılım ve tasarım topluluğu.">
+    <title>Soru Sor | Ask Me</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid top-secion py-2">
+        <div class="container">
+            <div class="row align-items-center g-2">
+                <div class="col-md-6">
+                    <ul class="nav top-links justify-content-center justify-content-md-start">
+                        <li class="nav-item">
+                            <a class="nav-link" href="iletisim.html"><i class="bi bi-envelope me-1"></i>İletişim</a>
+                        </li>
+                        <div class="vr"></div>
+                        <li class="nav-item">
+                            <a class="nav-link" href="iletisim.html#sikayet-oneri"><i class="bi bi-headset me-1"></i>Destek</a>
+                        </li>
+                        <div class="vr"></div>
+                        <li class="nav-item">
+                            <a class="nav-link" href="blog.html"><i class="bi bi-journal-text me-1"></i>Blog</a>
+                        </li>
+                        <div class="vr"></div>
+                        <li class="nav-item">
+                            <a class="nav-link" href="giris.html"><i class="bi bi-person me-1"></i>Giriş Yap</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <form class="d-flex justify-content-md-end" role="search">
+                        <div class="input-group top-search">
+                            <input class="form-control" type="search" placeholder="Ara..." aria-label="Sitede ara">
+                            <button class="btn px-4 searchButton" type="submit" aria-label="Ara">
+                                <i class="bi bi-search text-white"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="container-fluid topbar sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-xl navbar-dark py-3">
+                <a class="navbar-brand" href="index.html">
+                    <img src="images/logo.png" alt="Ask Me - You Ask, We Answer">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="anaMenu">
+                    <ul class="navbar-nav ms-auto main-menu">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Sorular</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="kategori.html">Tüm Kategoriler</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=html">HTML</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=css">CSS</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=javascript">JavaScript</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=bootstrap">Bootstrap</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="soru-sor.html"><i class="bi bi-pencil-square me-1"></i>Soru Sor</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hizmetlerimiz</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="hizmet-detay.html?id=web">Web Geliştirme Desteği</a></li>
+                                <li><a class="dropdown-item" href="hizmet-detay.html?id=tasarim">UI/UX Tasarım Danışmanlığı</a></li>
+                                <li><a class="dropdown-item" href="hizmet-detay.html?id=mentorluk">Birebir Mentorluk</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Birimlerimiz</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="birimler.html#moderasyon">Moderasyon Ekibi</a></li>
+                                <li><a class="dropdown-item" href="birimler.html#destek">Teknik Destek</a></li>
+                                <li><a class="dropdown-item" href="birimler.html#egitim">Eğitim ve İçerik</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="hakkimizda.html">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="misyon-vizyon.html">Misyon-Vizyon</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="istatistikler.html">İstatistikler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="iletisim.html">İletişim</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <section class="container-fluid top-secion page-header">
+        <div class="container py-4 text-light d-md-flex justify-content-between align-items-center">
+            <h1 class="h3 fw-bold mb-2 mb-md-0" id="sayfaBasligi">Soru Sor</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item"><a href="kategori.html">Sorular</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" id="sayfaYolu">Soru Sor</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="container-fluid main-content py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-9">
+                    <div class="widget">
+                        <h4 class="widget-title">Yeni Soru</h4>
+                        <form id="soruFormu" novalidate>
+                            <div class="mb-3">
+                                <label for="soruBaslikInput" class="form-label">Soru Başlığı <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="soruBaslikInput" required minlength="10" maxlength="120">
+                                <div class="invalid-feedback">Başlık en az 10 karakter olmalı.</div>
+                            </div>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="soruKategori" class="form-label">Kategori <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="soruKategori" required>
+                                        <option value="" selected disabled>Seçiniz</option>
+                                        <option value="html">HTML</option>
+                                        <option value="css">CSS</option>
+                                        <option value="javascript">JavaScript</option>
+                                        <option value="bootstrap">Bootstrap</option>
+                                        <option value="mobil">Mobil Geliştirme</option>
+                                        <option value="tasarim">Grafik Tasarım</option>
+                                    </select>
+                                    <div class="invalid-feedback">Bir kategori seçin.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="soruEtiket" class="form-label">Etiketler</label>
+                                    <input type="text" class="form-control" id="soruEtiket" placeholder="örn: css, flexbox">
+                                    <div class="form-text">Etiketleri virgül ile ayırın.</div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="soruDetay" class="form-label">Açıklama <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="soruDetay" rows="7" required minlength="30" maxlength="2000"></textarea>
+                                <div class="invalid-feedback">Açıklama en az 30 karakter olmalı.</div>
+                                <div class="text-end"><small class="text-muted"><span id="karakterSayac">0</span> / 2000</small></div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="soruDosya" class="form-label">Dosya / Görsel Ekle</label>
+                                <input class="form-control" type="file" id="soruDosya" accept=".png,.jpg,.jpeg,.pdf" multiple>
+                                <div class="form-text">PNG, JPG veya PDF yükleyebilirsiniz.</div>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="soruBildirim" checked>
+                                <label class="form-check-label" for="soruBildirim">Cevap geldiğinde e-posta ile bildir</label>
+                            </div>
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="soruKurallar" required>
+                                <label class="form-check-label" for="soruKurallar">Site kurallarını okudum ve kabul ediyorum</label>
+                                <div class="invalid-feedback">Devam etmek için kuralları kabul edin.</div>
+                            </div>
+                            <button type="submit" class="btn searchButton text-white px-4"><i class="bi bi-send me-1"></i>Soruyu Yayınla</button>
+                            <div class="alert alert-success mt-3 mb-0 d-none" id="soruMesaj" role="status"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <aside class="col-lg-3 sidebar">
+                    <div class="widget">
+                        <h4 class="widget-title">İpuçları</h4>
+                        <ul class="feature-list mb-0">
+                            <li><i class="bi bi-check-circle-fill"></i> Başlığı kısa ve açık yaz</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Ne denediğini anlat</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Kodunu ekle</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Doğru kategoriyi seç</li>
+                        </ul>
+                    </div>
+                    <div class="widget">
+                        <h4 class="widget-title">Kurallar</h4>
+                        <p class="small text-muted mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi adipiscing gravida odio, sit amet suscipit risus ultrices eu. Proin in iaculis neque. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.</p>
+                    </div>
+                    <div class="widget">
+                        <h4 class="widget-title">Etiketler</h4>
+                        <div class="tag-cloud">
+                            <a href="#">responsive</a>
+                            <a href="#">flexbox</a>
+                            <a href="#">api</a>
+                            <a href="#">kariyer</a>
+                            <a href="#">mülakat</a>
+                            <a href="#">figma</a>
+                            <a href="#">seo</a>
+                            <a href="#">git</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid footer-search py-5">
+        <div class="container">
+            <form role="search">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
+                    <input type="search" class="form-control" placeholder="Ara..." aria-label="Sorularda ara">
+                    <button class="btn searchButton text-white px-4" type="submit" aria-label="Ara"><i class="bi bi-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container-fluid footer-part py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>Neredeyiz?</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi adipiscing gravida odio, sit amet suscipit risus ultrices eu.</p>
+                        <h4>Adres</h4>
+                        <p><i class="bi bi-geo-alt-fill me-1"></i>Umuttepe Kampüsü, İzmit / Kocaeli</p>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>Hızlı Bağlantılar</h4>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="index.html"><i class="bi bi-dash"></i> Ana Sayfa</a></li>
+                            <li><a href="soru-sor.html"><i class="bi bi-dash"></i> Soru Sor</a></li>
+                            <li><a href="kategori.html"><i class="bi bi-dash"></i> Sorular</a></li>
+                            <li><a href="hakkimizda.html"><i class="bi bi-dash"></i> Hakkımızda</a></li>
+                            <li><a href="misyon-vizyon.html"><i class="bi bi-dash"></i> Misyon-Vizyon</a></li>
+                            <li><a href="duyurular.html"><i class="bi bi-dash"></i> Duyurular</a></li>
+                            <li><a href="istatistikler.html"><i class="bi bi-dash"></i> Sayılarla Ask Me</a></li>
+                            <li><a href="iletisim.html"><i class="bi bi-dash"></i> İletişim</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>İletişim</h4>
+                        <ul class="list-unstyled footer-contact">
+                            <li><i class="bi bi-telephone-fill"></i><a href="tel:02620000000">0262 000 00 00</a></li>
+                                                        <li><i class="bi bi-envelope-fill"></i><a href="mailto:info@askme.com">info@askme.com</a></li>
+                            <li><i class="bi bi-clock-fill"></i>09:00 - 18:00</li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>Web Tasarım</h4>
+                        <div class="designer-card">
+                            <i class="bi bi-person-badge-fill"></i>
+                            <div>
+                                <strong class="d-block">Ad Soyad</strong>
+                                <small>Öğrenci No: 000000000</small>
+                                <small class="d-block">Bilişim Sistemleri Mühendisliği</small>
+                                <small class="d-block">TBL303 Web Tasarımı</small>
+                            </div>
+                        </div>
+                        <a href="mailto:ogrenci@kocaeli.edu.tr" class="d-inline-block mt-3"><i class="bi bi-envelope me-1"></i>ogrenci@kocaeli.edu.tr</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid footer-social py-3">
+            <div class="container">
+                <div class="row align-items-center g-2">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; <span id="yil">2026</span> Ask Me | Tüm hakları saklıdır</p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end social-icons">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="btn back-to-top" id="yukariCik" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
