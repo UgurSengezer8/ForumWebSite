@@ -338,6 +338,109 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    var iletisimFormu = document.getElementById("iletisimFormu");
+    if (iletisimFormu) {
+        var temsilciler = {
+            "Şikayet": { ad: "Zeynep Arslan", eposta: "zeynep@askme.com" },
+            "Öneri": { ad: "Ayşe Demir", eposta: "ayse@askme.com" },
+            "Bilgi Talebi": { ad: "Mehmet Kaya", eposta: "mehmet@askme.com" }
+        };
+
+        formKontrol(iletisimFormu, function () {
+            var tur = document.querySelector("input[name=konuTuru]:checked").value;
+            var temsilci = temsilciler[tur];
+            var konu = "[" + tur + "] " + document.getElementById("iletisimKonu").value;
+            var govde = "Ad Soyad: " + document.getElementById("iletisimAd").value +
+                "\nE-posta: " + document.getElementById("iletisimEposta").value +
+                "\nTelefon: " + (document.getElementById("iletisimTelefon").value || "-") +
+                "\n\n" + document.getElementById("iletisimMesaj").value;
+
+            var sonuc = document.getElementById("iletisimSonuc");
+            sonuc.innerHTML = '<i class="bi bi-check-circle me-1"></i>' + tur + ' kaydınız <strong></strong> adlı müşteri temsilcimize iletildi. Takip numaranız: <strong>#' + Math.floor(100000 + Math.random() * 900000) + '</strong>';
+            sonuc.querySelector("strong").textContent = temsilci.ad;
+            sonuc.classList.remove("d-none");
+
+            window.location.href = "mailto:" + temsilci.eposta + "?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(govde);
+            iletisimFormu.reset();
+        });
+    }
+
+    document.querySelectorAll(".sifre-goster").forEach(function (buton) {
+        buton.addEventListener("click", function () {
+            var alan = document.getElementById(buton.getAttribute("data-hedef"));
+            var gizli = alan.type === "password";
+            alan.type = gizli ? "text" : "password";
+            buton.innerHTML = gizli ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+        });
+    });
+
+    var girisSayfaFormu = document.getElementById("girisFormu");
+    if (girisSayfaFormu) {
+        formKontrol(girisSayfaFormu, function () {
+            var sonuc = document.getElementById("girisSonuc");
+            sonuc.textContent = "Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...";
+            sonuc.classList.remove("d-none");
+            setTimeout(function () {
+                window.location.href = "index.html";
+            }, 1500);
+        });
+
+        var sifreFormu = document.getElementById("sifreFormu");
+        formKontrol(sifreFormu, function () {
+            var sonuc = document.getElementById("sifreSonuc");
+            sonuc.textContent = "Sıfırlama bağlantısı e-posta adresinize gönderildi.";
+            sonuc.classList.remove("d-none");
+            sifreFormu.reset();
+        });
+    }
+
+    var kayitFormu = document.getElementById("kayitFormu");
+    if (kayitFormu) {
+        var sifre1 = document.getElementById("kayitSifre");
+        var sifre2 = document.getElementById("kayitSifre2");
+        var gucBar = document.getElementById("sifreGucBar");
+        var gucYazi = document.getElementById("sifreGucYazi");
+
+        function sifreEslesme() {
+            sifre2.setCustomValidity(sifre2.value !== "" && sifre1.value === sifre2.value ? "" : "eslesmiyor");
+        }
+
+        sifre1.addEventListener("input", function () {
+            var deger = sifre1.value;
+            var puan = 0;
+            if (deger.length >= 6) puan++;
+            if (deger.length >= 10) puan++;
+            if (/[A-Z]/.test(deger) && /[a-z]/.test(deger)) puan++;
+            if (/[0-9]/.test(deger)) puan++;
+            if (/[^A-Za-z0-9]/.test(deger)) puan++;
+            var seviyeler = [
+                { yazi: "Çok zayıf", renk: "bg-danger" },
+                { yazi: "Zayıf", renk: "bg-danger" },
+                { yazi: "Orta", renk: "bg-warning" },
+                { yazi: "İyi", renk: "bg-info" },
+                { yazi: "Güçlü", renk: "bg-success" },
+                { yazi: "Çok güçlü", renk: "bg-success" }
+            ];
+            gucBar.style.width = deger ? (puan * 20 || 10) + "%" : "0%";
+            gucBar.className = "progress-bar " + seviyeler[puan].renk;
+            gucYazi.textContent = deger ? "Şifre gücü: " + seviyeler[puan].yazi : "Şifre gücü";
+            sifreEslesme();
+        });
+        sifre2.addEventListener("input", sifreEslesme);
+        sifreEslesme();
+
+        formKontrol(kayitFormu, function () {
+            var sonuc = document.getElementById("kayitSonuc");
+            sonuc.innerHTML = '<i class="bi bi-check-circle me-1"></i>Kayıt başarılı! Hoş geldin <strong></strong>. <a href="giris.html" class="alert-link">Giriş yap</a>';
+            sonuc.querySelector("strong").textContent = document.getElementById("kayitKullanici").value;
+            sonuc.classList.remove("d-none");
+            kayitFormu.reset();
+            gucBar.style.width = "0%";
+            gucYazi.textContent = "Şifre gücü";
+            sifreEslesme();
+        });
+    }
+
     var girisFormu = document.getElementById("sidebarGiris");
     if (girisFormu) {
         formKontrol(girisFormu, function () {
