@@ -1,468 +1,581 @@
-document.addEventListener("DOMContentLoaded", function () {
-    var aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-    var parametreler = new URLSearchParams(window.location.search);
-    var lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi adipiscing gravida odio, sit amet suscipit risus ultrices eu. Duis dapibus aliquam mi, eget euismod sem scelerisque ut. Vivamus at elit quis urna adipiscing iaculis. Curabitur vitae velit in neque dictum blandit.";
+const aylar = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const adresParametreleri = new URLSearchParams(window.location.search);
 
-    function tarihFormatla(isoTarih) {
-        var parca = isoTarih.split("-");
-        return parseInt(parca[2], 10) + " " + aylar[parseInt(parca[1], 10) - 1] + " " + parca[0];
+function tarihYaz(tarih) {
+    const parca = tarih.split("-");
+    return Number(parca[2]) + " " + aylar[Number(parca[1]) - 1] + " " + parca[0];
+}
+
+function temizle(metin) {
+    const kutu = document.createElement("div");
+    kutu.textContent = metin;
+    return kutu.innerHTML.replaceAll('"', "&quot;");
+}
+
+function formuKontrolEt(form) {
+    if (form.checkValidity() == false) {
+        form.classList.add("was-validated");
+        return false;
     }
+    form.classList.remove("was-validated");
+    return true;
+}
 
-    function formKontrol(form, basarili) {
-        form.addEventListener("submit", function (olay) {
-            olay.preventDefault();
-            if (!form.checkValidity()) {
-                form.classList.add("was-validated");
-                return;
-            }
-            form.classList.remove("was-validated");
-            basarili();
-        });
-    }
+function bugununTarihi() {
+    return new Date().toISOString().substring(0, 10);
+}
 
-    var ekTurleri = {
-        pdf: { ikon: "bi-file-earmark-pdf-fill", etiket: "PDF Belgesi" },
-        doc: { ikon: "bi-file-earmark-word-fill", etiket: "Word Belgesi" },
-        img: { ikon: "bi-file-earmark-image-fill", etiket: "Görsel" }
-    };
 
-    var duyuruModal = document.getElementById("duyuruModal");
-    if (duyuruModal) {
-        duyuruModal.addEventListener("show.bs.modal", function (olay) {
-            var kaynak = olay.relatedTarget;
-            document.getElementById("duyuruModalBaslik").textContent = kaynak.getAttribute("data-baslik");
-            document.getElementById("duyuruModalTur").textContent = kaynak.getAttribute("data-tur");
-            document.getElementById("duyuruModalTarih").textContent = tarihFormatla(kaynak.getAttribute("data-tarih"));
-            document.getElementById("duyuruModalIcerik").textContent = kaynak.getAttribute("data-icerik");
+const duyuruModal = document.getElementById("duyuruModal");
 
-            var ekAlani = document.getElementById("duyuruModalEkler");
-            var ekListe = document.getElementById("duyuruModalEkListe");
-            var ekler = kaynak.getAttribute("data-ekler");
-            ekListe.innerHTML = "";
+if (duyuruModal) {
+    duyuruModal.addEventListener("show.bs.modal", function (e) {
+        const buton = e.relatedTarget;
 
-            if (ekler) {
-                ekler.split("|").forEach(function (ek) {
-                    var tur = ek.split(":")[0];
-                    var dosyaAdi = ek.split(":")[1];
-                    var bilgi = ekTurleri[tur];
-                    var sutun = document.createElement("div");
-                    sutun.className = "col-sm-6";
-                    sutun.innerHTML =
-                        '<a href="#" class="attachment" download>' +
-                        '<i class="bi ' + bilgi.ikon + '"></i>' +
-                        '<span><strong class="d-block small text-break"></strong>' +
-                        '<small class="text-muted">' + bilgi.etiket + '</small></span>' +
-                        '<i class="bi bi-download ms-auto fs-6 text-muted"></i></a>';
-                    sutun.querySelector("strong").textContent = dosyaAdi;
-                    ekListe.appendChild(sutun);
-                });
-                ekAlani.classList.remove("d-none");
-            } else {
-                ekAlani.classList.add("d-none");
-            }
-        });
-    }
+        document.getElementById("duyuruModalBaslik").textContent = buton.dataset.baslik;
+        document.getElementById("duyuruModalTur").textContent = buton.dataset.tur;
+        document.getElementById("duyuruModalTarih").textContent = tarihYaz(buton.dataset.tarih);
+        document.getElementById("duyuruModalIcerik").textContent = buton.dataset.icerik;
 
-    var duyurular = [
-        { baslik: "Site bakım çalışması", tarih: "2026-11-15", tur: "Duyuru", ekler: "" },
-        { baslik: "Ekim ayı en iyi cevap ödülleri", tarih: "2026-10-30", tur: "Duyuru", ekler: "pdf:odul_listesi.pdf" },
-        { baslik: "Mentorlukta indirim", tarih: "2026-11-28", tur: "Kampanya", ekler: "pdf:kampanya.pdf|img:afis.jpg" },
-        { baslik: "Öğrencilere özel fırsat", tarih: "2026-11-10", tur: "Fırsat", ekler: "img:rehber.png|pdf:premium.pdf" },
-        { baslik: "Yeni kategori eklendi", tarih: "2026-11-24", tur: "Duyuru", ekler: "doc:kurallar.docx" },
-        { baslik: "Web tasarım semineri", tarih: "2026-10-22", tur: "Etkinlik", ekler: "pdf:seminer.pdf|doc:katilim_formu.docx" },
-        { baslik: "Kod maratonu duyurusu", tarih: "2026-11-20", tur: "Etkinlik", ekler: "pdf:program.pdf|img:poster.png|doc:basvuru.docx" },
-        { baslik: "Yıllık üyelikte %20 indirim", tarih: "2026-10-15", tur: "Kampanya", ekler: "img:indirim.jpg" },
-        { baslik: "Site kuralları güncellendi", tarih: "2026-10-08", tur: "Duyuru", ekler: "pdf:site_kurallari.pdf|doc:degisiklikler.docx" },
-        { baslik: "Ücretsiz CV inceleme", tarih: "2026-10-02", tur: "Fırsat", ekler: "" }
-    ];
+        const ekAlani = document.getElementById("duyuruModalEkler");
+        const ekListe = document.getElementById("duyuruModalEkListe");
+        ekListe.innerHTML = "";
 
-    var turRenkleri = { Duyuru: "bg-duyuru", Kampanya: "bg-kampanya", Etkinlik: "bg-etkinlik", "Fırsat": "bg-firsat" };
-    var duyuruListesi = document.getElementById("duyuruListesi");
-
-    if (duyuruListesi) {
-        var seciliTur = "Tümü";
-        var aramaKutusu = document.getElementById("duyuruAra");
-
-        duyurular.sort(function (a, b) {
-            return new Date(b.tarih) - new Date(a.tarih);
-        });
-
-        function duyurulariGoster() {
-            var aranan = aramaKutusu.value.toLocaleLowerCase("tr");
-            var sonuc = duyurular.filter(function (d) {
-                var turUygun = seciliTur === "Tümü" || d.tur === seciliTur;
-                return turUygun && d.baslik.toLocaleLowerCase("tr").indexOf(aranan) > -1;
-            });
-
-            duyuruListesi.innerHTML = "";
-            sonuc.forEach(function (d) {
-                var parca = d.tarih.split("-");
-                var satir = document.createElement("div");
-                satir.className = "announcement-row";
-                satir.innerHTML =
-                    '<div class="date-box"><strong>' + parseInt(parca[2], 10) + '</strong><small>' + aylar[parseInt(parca[1], 10) - 1].substring(0, 3) + '</small></div>' +
-                    '<div class="flex-grow-1">' +
-                    '<span class="badge ' + turRenkleri[d.tur] + ' mb-1">' + d.tur + '</span>' +
-                    (d.ekler ? ' <small class="text-muted"><i class="bi bi-paperclip"></i> ' + d.ekler.split("|").length + ' ek</small>' : '') +
-                    '<h2 class="h6 fw-bold mb-1"></h2>' +
-                    '<p class="small text-muted mb-0">' + lorem.substring(0, 110) + '...</p>' +
-                    '</div>' +
-                    '<button type="button" class="btn btn-sm btn-outline-primary-custom" data-bs-toggle="modal" data-bs-target="#duyuruModal">Detay</button>';
-                satir.querySelector("h2").textContent = d.baslik;
-                var buton = satir.querySelector("button");
-                buton.setAttribute("data-baslik", d.baslik);
-                buton.setAttribute("data-tarih", d.tarih);
-                buton.setAttribute("data-tur", d.tur);
-                buton.setAttribute("data-icerik", lorem);
-                buton.setAttribute("data-ekler", d.ekler);
-                duyuruListesi.appendChild(satir);
-            });
-
-            document.getElementById("duyuruSayisi").textContent = sonuc.length;
-            document.getElementById("duyuruBos").classList.toggle("d-none", sonuc.length > 0);
+        if (buton.dataset.ekler == "") {
+            ekAlani.classList.add("d-none");
+            return;
         }
 
-        document.querySelectorAll("#duyuruFiltre .filter-btn").forEach(function (buton) {
-            buton.addEventListener("click", function () {
-                document.querySelectorAll("#duyuruFiltre .filter-btn").forEach(function (b) {
-                    b.classList.remove("active");
-                });
-                buton.classList.add("active");
-                seciliTur = buton.getAttribute("data-tur");
-                duyurulariGoster();
-            });
-        });
+        const ekler = buton.dataset.ekler.split("|");
+        for (const ek of ekler) {
+            const tur = ek.split(":")[0];
+            const dosyaAdi = ek.split(":")[1];
 
-        aramaKutusu.addEventListener("input", duyurulariGoster);
-        duyurulariGoster();
-    }
-
-    var hizmetler = {
-        web: {
-            baslik: "Web Geliştirme Desteği",
-            kategori: "Yazılım",
-            fiyat: "299 ₺",
-            periyot: "/ ay",
-            yorum: 12,
-            ozellikler: ["Sınırsız soru sorma", "24 saat içinde cevap", "Kod inceleme", "Haftalık canlı yayın"],
-            gorseller: ["images/slider-web.jpg", "images/slider-tasarim.jpg", "images/slider-mentorluk.png"],
-            bilgiler: { "Süre": "1 Ay", "Seviye": "Başlangıç - Orta", "Destek": "Forum + E-posta", "Sertifika": "Yok" }
-        },
-        tasarim: {
-            baslik: "Tasarım Desteği",
-            kategori: "Tasarım",
-            fiyat: "449 ₺",
-            periyot: "/ proje",
-            yorum: 8,
-            ozellikler: ["Figma dosya incelemesi", "Renk ve font önerisi", "2 revizyon hakkı", "Mobil uyum kontrolü"],
-            gorseller: ["images/slider-tasarim.jpg", "images/slider-web.jpg", "images/slider-mentorluk.png"],
-            bilgiler: { "Süre": "1 Hafta", "Seviye": "Tüm seviyeler", "Destek": "Görüntülü görüşme", "Sertifika": "Yok" }
-        },
-        mentorluk: {
-            baslik: "Mentorluk",
-            kategori: "Kariyer",
-            fiyat: "599 ₺",
-            periyot: "/ ay",
-            yorum: 21,
-            ozellikler: ["Haftada 1 birebir görüşme", "Kişisel yol haritası", "CV ve portfolyo inceleme", "Mülakat provası"],
-            gorseller: ["images/slider-mentorluk.png", "images/slider-web.jpg", "images/slider-tasarim.jpg"],
-            bilgiler: { "Süre": "3 Ay", "Seviye": "Başlangıç", "Destek": "Birebir görüşme", "Sertifika": "Var" }
-        }
-    };
-
-    var anaGorsel = document.getElementById("anaGorsel");
-    if (anaGorsel) {
-        var hizmet = hizmetler[parametreler.get("id")] || hizmetler.web;
-
-        document.title = hizmet.baslik + " | Ask Me";
-        document.getElementById("sayfaBasligi").textContent = hizmet.baslik;
-        document.getElementById("sayfaYolu").textContent = hizmet.baslik;
-        document.getElementById("hizmetBaslik").textContent = hizmet.baslik;
-        document.getElementById("hizmetKategori").textContent = hizmet.kategori;
-        document.getElementById("hizmetFiyat").textContent = hizmet.fiyat;
-        document.getElementById("hizmetPeriyot").textContent = hizmet.periyot;
-        document.getElementById("hizmetYorum").textContent = hizmet.yorum;
-        document.getElementById("basvuruBaslik").textContent = hizmet.baslik + " - Başvuru";
-
-        var ozellikListe = document.getElementById("hizmetOzellikler");
-        ozellikListe.innerHTML = "";
-        hizmet.ozellikler.forEach(function (o) {
-            var li = document.createElement("li");
-            li.innerHTML = '<i class="bi bi-check-circle-fill"></i> ';
-            li.appendChild(document.createTextNode(o));
-            ozellikListe.appendChild(li);
-        });
-
-        var tablo = document.getElementById("hizmetTablo");
-        tablo.innerHTML = "";
-        Object.keys(hizmet.bilgiler).forEach(function (anahtar) {
-            var tr = document.createElement("tr");
-            tr.innerHTML = '<th scope="row"></th><td></td>';
-            tr.querySelector("th").textContent = anahtar;
-            tr.querySelector("td").textContent = hizmet.bilgiler[anahtar];
-            tablo.appendChild(tr);
-        });
-
-        var kucukler = document.querySelectorAll(".gallery-thumb");
-        kucukler.forEach(function (kucuk, i) {
-            kucuk.setAttribute("data-src", hizmet.gorseller[i]);
-            kucuk.querySelector("img").src = hizmet.gorseller[i];
-            kucuk.addEventListener("click", function () {
-                kucukler.forEach(function (k) {
-                    k.classList.remove("active");
-                });
-                kucuk.classList.add("active");
-                anaGorsel.style.opacity = 0;
-                setTimeout(function () {
-                    anaGorsel.src = kucuk.getAttribute("data-src");
-                    anaGorsel.style.opacity = 1;
-                }, 200);
-            });
-        });
-        anaGorsel.src = hizmet.gorseller[0];
-        anaGorsel.alt = hizmet.baslik;
-        kucukler.forEach(function (k, i) {
-            k.classList.toggle("active", i === 0);
-        });
-
-        var basvuruFormu = document.getElementById("basvuruFormu");
-        formKontrol(basvuruFormu, function () {
-            var mesaj = document.getElementById("basvuruMesaj");
-            mesaj.textContent = "Teşekkürler " + document.getElementById("basvuruAd").value + ", başvurunuz alındı. En kısa sürede size dönüş yapacağız.";
-            mesaj.classList.remove("d-none");
-            basvuruFormu.reset();
-        });
-        document.getElementById("basvuruModal").addEventListener("hidden.bs.modal", function () {
-            document.getElementById("basvuruMesaj").classList.add("d-none");
-            basvuruFormu.classList.remove("was-validated");
-        });
-    }
-
-    var kategoriAdlari = { html: "HTML", css: "CSS", javascript: "JavaScript", bootstrap: "Bootstrap", mobil: "Mobil Geliştirme", tasarim: "Grafik Tasarım" };
-    var soruListesi = document.getElementById("soruListesi");
-    if (soruListesi) {
-        var k = parametreler.get("k") || "";
-        var gorunen = 0;
-
-        soruListesi.querySelectorAll(".question-card").forEach(function (kart) {
-            var uygun = k === "" || kart.getAttribute("data-kategori") === k;
-            kart.classList.toggle("d-none", !uygun);
-            if (uygun) {
-                gorunen++;
+            let ikon = "bi-file-earmark-image-fill";
+            let yazi = "Görsel";
+            if (tur == "pdf") {
+                ikon = "bi-file-earmark-pdf-fill";
+                yazi = "PDF Belgesi";
+            } else if (tur == "doc") {
+                ikon = "bi-file-earmark-word-fill";
+                yazi = "Word Belgesi";
             }
-        });
 
-        document.querySelectorAll("#kategoriKartlari .category-box").forEach(function (kutu) {
-            kutu.classList.toggle("active", kutu.getAttribute("data-k") === k);
-        });
-
-        if (kategoriAdlari[k]) {
-            document.getElementById("sayfaBasligi").textContent = "Kategori: " + kategoriAdlari[k];
-            document.getElementById("sayfaYolu").textContent = kategoriAdlari[k];
-            document.title = kategoriAdlari[k] + " Soruları | Ask Me";
+            ekListe.innerHTML += `
+                <div class="col-sm-6">
+                    <a href="#" class="attachment" download>
+                        <i class="bi ${ikon}"></i>
+                        <span>
+                            <strong class="d-block small text-break">${temizle(dosyaAdi)}</strong>
+                            <small class="text-muted">${yazi}</small>
+                        </span>
+                        <i class="bi bi-download ms-auto fs-6 text-muted"></i>
+                    </a>
+                </div>`;
         }
-
-        document.getElementById("soruSayisi").textContent = gorunen;
-        document.getElementById("soruBos").classList.toggle("d-none", gorunen > 0);
-    }
-
-    document.querySelectorAll(".vote-box").forEach(function (kutu) {
-        var sayac = kutu.querySelector(".vote-count");
-        var oy = 0;
-        kutu.querySelectorAll(".vote-btn").forEach(function (buton) {
-            buton.addEventListener("click", function () {
-                var deger = parseInt(buton.getAttribute("data-oy"), 10);
-                var sayi = parseInt(sayac.textContent, 10) - oy;
-                oy = oy === deger ? 0 : deger;
-                sayac.textContent = sayi + oy;
-                kutu.querySelectorAll(".vote-btn").forEach(function (b) {
-                    b.classList.toggle("secili", parseInt(b.getAttribute("data-oy"), 10) === oy);
-                });
-            });
-        });
+        ekAlani.classList.remove("d-none");
     });
+}
 
-    var cevapFormu = document.getElementById("cevapFormu");
-    if (cevapFormu) {
-        formKontrol(cevapFormu, function () {
-            var kart = document.createElement("div");
-            kart.className = "answer-card yeni";
-            kart.innerHTML =
-                '<div class="d-flex gap-3"><div class="vote-box"><span class="vote-count">0</span></div>' +
-                '<div class="flex-grow-1"><div class="d-flex align-items-center flex-wrap mb-2">' +
-                '<img src="images/avatar.png" class="rounded-circle me-2" width="36" height="36" alt="Avatar">' +
-                '<strong class="ad"></strong><small class="text-muted ms-auto">az önce</small></div>' +
-                '<p class="mb-0 metin"></p></div></div>';
-            kart.querySelector(".ad").textContent = document.getElementById("cevapAd").value;
-            kart.querySelector(".metin").textContent = document.getElementById("cevapMetin").value;
-            document.getElementById("cevapListesi").appendChild(kart);
-            var sayi = document.getElementById("cevapSayisi");
-            sayi.textContent = parseInt(sayi.textContent, 10) + 1;
-            cevapFormu.reset();
-            kart.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
 
-        document.getElementById("paylasBtn").addEventListener("click", function () {
-            var buton = this;
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(window.location.href);
+const duyuruListesi = document.getElementById("duyuruListesi");
+
+if (duyuruListesi) {
+    const turRenkleri = { "Duyuru": "bg-duyuru", "Kampanya": "bg-kampanya", "Etkinlik": "bg-etkinlik", "Fırsat": "bg-firsat" };
+    const aramaKutusu = document.getElementById("duyuruAra");
+    const filtreButonlari = document.querySelectorAll("#duyuruFiltre .filter-btn");
+    let seciliTur = "Tümü";
+
+    let duyurular = veriOku("askme_duyurular", varsayilanDuyurular);
+    duyurular = duyurular.filter(d => d.yayinda != false);
+    duyurular.sort((a, b) => new Date(b.tarih) - new Date(a.tarih));
+
+    function duyurulariGoster() {
+        const aranan = aramaKutusu.value.toLocaleLowerCase("tr");
+        let sayi = 0;
+        duyuruListesi.innerHTML = "";
+
+        for (const d of duyurular) {
+            if (seciliTur != "Tümü" && d.tur != seciliTur) {
+                continue;
             }
-            buton.innerHTML = '<i class="bi bi-check2"></i> Kopyalandı';
-            setTimeout(function () {
-                buton.innerHTML = '<i class="bi bi-share"></i> Paylaş';
-            }, 2000);
-        });
-    }
+            if (d.baslik.toLocaleLowerCase("tr").includes(aranan) == false) {
+                continue;
+            }
 
-    var soruFormu = document.getElementById("soruFormu");
-    if (soruFormu) {
-        var baslikInput = document.getElementById("soruBaslikInput");
-        var detay = document.getElementById("soruDetay");
-        var sayac = document.getElementById("karakterSayac");
+            const gun = Number(d.tarih.split("-")[2]);
+            const ay = aylar[Number(d.tarih.split("-")[1]) - 1].substring(0, 3);
+            let ekYazisi = "";
+            if (d.ekler != "") {
+                ekYazisi = `<small class="text-muted"><i class="bi bi-paperclip"></i> ${d.ekler.split("|").length} ek</small>`;
+            }
+            let ozet = d.icerik;
+            if (ozet.length > 110) {
+                ozet = ozet.substring(0, 110) + "...";
+            }
 
-        if (parametreler.get("baslik")) {
-            baslikInput.value = parametreler.get("baslik");
+            duyuruListesi.innerHTML += `
+                <div class="announcement-row">
+                    <div class="date-box"><strong>${gun}</strong><small>${ay}</small></div>
+                    <div class="flex-grow-1">
+                        <span class="badge ${turRenkleri[d.tur]} mb-1">${d.tur}</span> ${ekYazisi}
+                        <h2 class="h6 fw-bold mb-1">${temizle(d.baslik)}</h2>
+                        <p class="small text-muted mb-0">${temizle(ozet)}</p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary-custom" data-bs-toggle="modal" data-bs-target="#duyuruModal"
+                        data-baslik="${temizle(d.baslik)}" data-tarih="${d.tarih}" data-tur="${d.tur}"
+                        data-icerik="${temizle(d.icerik)}" data-ekler="${temizle(d.ekler)}">Detay</button>
+                </div>`;
+            sayi++;
         }
 
-        detay.addEventListener("input", function () {
-            sayac.textContent = detay.value.length;
-        });
-
-        formKontrol(soruFormu, function () {
-            var mesaj = document.getElementById("soruMesaj");
-            mesaj.innerHTML = '<i class="bi bi-check-circle me-1"></i>"<strong></strong>" başlıklı sorunuz yayınlandı! Moderatör onayından sonra listede görünecek.';
-            mesaj.querySelector("strong").textContent = baslikInput.value;
-            mesaj.classList.remove("d-none");
-            soruFormu.reset();
-            sayac.textContent = 0;
-        });
+        document.getElementById("duyuruSayisi").textContent = sayi;
+        if (sayi == 0) {
+            document.getElementById("duyuruBos").classList.remove("d-none");
+        } else {
+            document.getElementById("duyuruBos").classList.add("d-none");
+        }
     }
 
-    var iletisimFormu = document.getElementById("iletisimFormu");
-    if (iletisimFormu) {
-        var temsilciler = {
-            "Şikayet": { ad: "Zeynep Arslan", eposta: "zeynep@askme.com" },
-            "Öneri": { ad: "Ayşe Demir", eposta: "ayse@askme.com" },
-            "Bilgi Talebi": { ad: "Mehmet Kaya", eposta: "mehmet@askme.com" }
-        };
-
-        formKontrol(iletisimFormu, function () {
-            var tur = document.querySelector("input[name=konuTuru]:checked").value;
-            var temsilci = temsilciler[tur];
-            var konu = "[" + tur + "] " + document.getElementById("iletisimKonu").value;
-            var govde = "Ad Soyad: " + document.getElementById("iletisimAd").value +
-                "\nE-posta: " + document.getElementById("iletisimEposta").value +
-                "\nTelefon: " + (document.getElementById("iletisimTelefon").value || "-") +
-                "\n\n" + document.getElementById("iletisimMesaj").value;
-
-            var sonuc = document.getElementById("iletisimSonuc");
-            sonuc.innerHTML = '<i class="bi bi-check-circle me-1"></i>' + tur + ' kaydınız <strong></strong> adlı müşteri temsilcimize iletildi. Takip numaranız: <strong>#' + Math.floor(100000 + Math.random() * 900000) + '</strong>';
-            sonuc.querySelector("strong").textContent = temsilci.ad;
-            sonuc.classList.remove("d-none");
-
-            window.location.href = "mailto:" + temsilci.eposta + "?subject=" + encodeURIComponent(konu) + "&body=" + encodeURIComponent(govde);
-            iletisimFormu.reset();
-        });
-    }
-
-    document.querySelectorAll(".sifre-goster").forEach(function (buton) {
+    for (const buton of filtreButonlari) {
         buton.addEventListener("click", function () {
-            var alan = document.getElementById(buton.getAttribute("data-hedef"));
-            var gizli = alan.type === "password";
-            alan.type = gizli ? "text" : "password";
-            buton.innerHTML = gizli ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
-        });
-    });
-
-    var girisSayfaFormu = document.getElementById("girisFormu");
-    if (girisSayfaFormu) {
-        formKontrol(girisSayfaFormu, function () {
-            var sonuc = document.getElementById("girisSonuc");
-            sonuc.textContent = "Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...";
-            sonuc.classList.remove("d-none");
-            setTimeout(function () {
-                window.location.href = "index.html";
-            }, 1500);
-        });
-
-        var sifreFormu = document.getElementById("sifreFormu");
-        formKontrol(sifreFormu, function () {
-            var sonuc = document.getElementById("sifreSonuc");
-            sonuc.textContent = "Sıfırlama bağlantısı e-posta adresinize gönderildi.";
-            sonuc.classList.remove("d-none");
-            sifreFormu.reset();
+            for (const b of filtreButonlari) {
+                b.classList.remove("active");
+            }
+            buton.classList.add("active");
+            seciliTur = buton.dataset.tur;
+            duyurulariGoster();
         });
     }
 
-    var kayitFormu = document.getElementById("kayitFormu");
-    if (kayitFormu) {
-        var sifre1 = document.getElementById("kayitSifre");
-        var sifre2 = document.getElementById("kayitSifre2");
-        var gucBar = document.getElementById("sifreGucBar");
-        var gucYazi = document.getElementById("sifreGucYazi");
+    aramaKutusu.addEventListener("input", duyurulariGoster);
+    duyurulariGoster();
+}
 
-        function sifreEslesme() {
-            sifre2.setCustomValidity(sifre2.value !== "" && sifre1.value === sifre2.value ? "" : "eslesmiyor");
+
+const anaGorsel = document.getElementById("anaGorsel");
+
+if (anaGorsel) {
+    const hizmetler = veriOku("askme_hizmetler", varsayilanHizmetler);
+    let hizmet = hizmetler[adresParametreleri.get("id")];
+    if (!hizmet) {
+        hizmet = varsayilanHizmetler.web;
+    }
+
+    document.title = hizmet.baslik + " | Ask Me";
+    document.getElementById("sayfaBasligi").textContent = hizmet.baslik;
+    document.getElementById("sayfaYolu").textContent = hizmet.baslik;
+    document.getElementById("hizmetBaslik").textContent = hizmet.baslik;
+    document.getElementById("hizmetKategori").textContent = hizmet.kategori;
+    document.getElementById("hizmetFiyat").textContent = hizmet.fiyat;
+    document.getElementById("hizmetPeriyot").textContent = hizmet.periyot;
+    document.getElementById("hizmetYorum").textContent = hizmet.yorum;
+    document.getElementById("basvuruBaslik").textContent = hizmet.baslik + " - Başvuru";
+
+    const ozellikListe = document.getElementById("hizmetOzellikler");
+    ozellikListe.innerHTML = "";
+    for (const ozellik of hizmet.ozellikler) {
+        ozellikListe.innerHTML += `<li><i class="bi bi-check-circle-fill"></i> ${temizle(ozellik)}</li>`;
+    }
+
+    const tablo = document.getElementById("hizmetTablo");
+    tablo.innerHTML = "";
+    for (const baslik in hizmet.bilgiler) {
+        tablo.innerHTML += `<tr><th scope="row">${temizle(baslik)}</th><td>${temizle(hizmet.bilgiler[baslik])}</td></tr>`;
+    }
+
+    anaGorsel.src = hizmet.gorseller[0];
+    anaGorsel.alt = hizmet.baslik;
+
+    const kucukResimler = document.querySelectorAll(".gallery-thumb");
+    for (let i = 0; i < kucukResimler.length; i++) {
+        const kucuk = kucukResimler[i];
+        kucuk.querySelector("img").src = hizmet.gorseller[i];
+
+        if (i == 0) {
+            kucuk.classList.add("active");
+        } else {
+            kucuk.classList.remove("active");
         }
 
-        sifre1.addEventListener("input", function () {
-            var deger = sifre1.value;
-            var puan = 0;
-            if (deger.length >= 6) puan++;
-            if (deger.length >= 10) puan++;
-            if (/[A-Z]/.test(deger) && /[a-z]/.test(deger)) puan++;
-            if (/[0-9]/.test(deger)) puan++;
-            if (/[^A-Za-z0-9]/.test(deger)) puan++;
-            var seviyeler = [
-                { yazi: "Çok zayıf", renk: "bg-danger" },
-                { yazi: "Zayıf", renk: "bg-danger" },
-                { yazi: "Orta", renk: "bg-warning" },
-                { yazi: "İyi", renk: "bg-info" },
-                { yazi: "Güçlü", renk: "bg-success" },
-                { yazi: "Çok güçlü", renk: "bg-success" }
-            ];
-            gucBar.style.width = deger ? (puan * 20 || 10) + "%" : "0%";
-            gucBar.className = "progress-bar " + seviyeler[puan].renk;
-            gucYazi.textContent = deger ? "Şifre gücü: " + seviyeler[puan].yazi : "Şifre gücü";
-            sifreEslesme();
+        kucuk.addEventListener("click", function () {
+            for (const k of kucukResimler) {
+                k.classList.remove("active");
+            }
+            kucuk.classList.add("active");
+            anaGorsel.src = hizmet.gorseller[i];
         });
-        sifre2.addEventListener("input", sifreEslesme);
-        sifreEslesme();
+    }
 
-        formKontrol(kayitFormu, function () {
-            var sonuc = document.getElementById("kayitSonuc");
-            sonuc.innerHTML = '<i class="bi bi-check-circle me-1"></i>Kayıt başarılı! Hoş geldin <strong></strong>. <a href="giris.html" class="alert-link">Giriş yap</a>';
-            sonuc.querySelector("strong").textContent = document.getElementById("kayitKullanici").value;
-            sonuc.classList.remove("d-none");
-            kayitFormu.reset();
+    const basvuruFormu = document.getElementById("basvuruFormu");
+    const basvuruMesaj = document.getElementById("basvuruMesaj");
+
+    basvuruFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(basvuruFormu) == false) {
+            return;
+        }
+        const ad = document.getElementById("basvuruAd").value;
+        basvuruMesaj.textContent = "Teşekkürler " + ad + ", başvurunuz alındı. En kısa sürede size dönüş yapacağız.";
+        basvuruMesaj.classList.remove("d-none");
+        basvuruFormu.reset();
+    });
+
+    document.getElementById("basvuruModal").addEventListener("hidden.bs.modal", function () {
+        basvuruMesaj.classList.add("d-none");
+        basvuruFormu.classList.remove("was-validated");
+    });
+}
+
+
+const soruListesi = document.getElementById("soruListesi");
+
+if (soruListesi) {
+    const kategoriAdlari = { html: "HTML", css: "CSS", javascript: "JavaScript", bootstrap: "Bootstrap", mobil: "Mobil Geliştirme", tasarim: "Grafik Tasarım" };
+    const secilenKategori = adresParametreleri.get("k") || "";
+    let gorunenSoru = 0;
+
+    for (const kart of soruListesi.querySelectorAll(".question-card")) {
+        if (secilenKategori == "" || kart.dataset.kategori == secilenKategori) {
+            kart.classList.remove("d-none");
+            gorunenSoru++;
+        } else {
+            kart.classList.add("d-none");
+        }
+    }
+
+    for (const kutu of document.querySelectorAll("#kategoriKartlari .category-box")) {
+        if (kutu.dataset.k == secilenKategori) {
+            kutu.classList.add("active");
+        }
+    }
+
+    if (kategoriAdlari[secilenKategori]) {
+        const ad = kategoriAdlari[secilenKategori];
+        document.getElementById("sayfaBasligi").textContent = "Kategori: " + ad;
+        document.getElementById("sayfaYolu").textContent = ad;
+        document.title = ad + " Soruları | Ask Me";
+    }
+
+    document.getElementById("soruSayisi").textContent = gorunenSoru;
+    if (gorunenSoru == 0) {
+        document.getElementById("soruBos").classList.remove("d-none");
+    }
+}
+
+
+for (const kutu of document.querySelectorAll(".vote-box")) {
+    const sayac = kutu.querySelector(".vote-count");
+    const butonlar = kutu.querySelectorAll(".vote-btn");
+    const ilkSayi = Number(sayac.textContent);
+    let verilenOy = 0;
+
+    for (const buton of butonlar) {
+        buton.addEventListener("click", function () {
+            const oy = Number(buton.dataset.oy);
+
+            if (verilenOy == oy) {
+                verilenOy = 0;
+            } else {
+                verilenOy = oy;
+            }
+            sayac.textContent = ilkSayi + verilenOy;
+
+            for (const b of butonlar) {
+                b.classList.remove("secili");
+            }
+            if (verilenOy != 0) {
+                buton.classList.add("secili");
+            }
+        });
+    }
+}
+
+
+const cevapFormu = document.getElementById("cevapFormu");
+
+if (cevapFormu) {
+    cevapFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(cevapFormu) == false) {
+            return;
+        }
+
+        const ad = document.getElementById("cevapAd").value;
+        const metin = document.getElementById("cevapMetin").value;
+
+        document.getElementById("cevapListesi").innerHTML += `
+            <div class="answer-card yeni">
+                <div class="d-flex gap-3">
+                    <div class="vote-box"><span class="vote-count">0</span></div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex align-items-center flex-wrap mb-2">
+                            <img src="images/avatar.png" class="rounded-circle me-2" width="36" height="36" alt="Avatar">
+                            <strong>${temizle(ad)}</strong>
+                            <small class="text-muted ms-auto">az önce</small>
+                        </div>
+                        <p class="mb-0">${temizle(metin)}</p>
+                    </div>
+                </div>
+            </div>`;
+
+        const cevapSayisi = document.getElementById("cevapSayisi");
+        cevapSayisi.textContent = Number(cevapSayisi.textContent) + 1;
+        cevapFormu.reset();
+    });
+
+    const paylasButonu = document.getElementById("paylasBtn");
+    paylasButonu.addEventListener("click", function () {
+        navigator.clipboard.writeText(window.location.href);
+        paylasButonu.innerHTML = '<i class="bi bi-check2"></i> Kopyalandı';
+        setTimeout(function () {
+            paylasButonu.innerHTML = '<i class="bi bi-share"></i> Paylaş';
+        }, 2000);
+    });
+}
+
+
+const soruFormu = document.getElementById("soruFormu");
+
+if (soruFormu) {
+    const baslikKutusu = document.getElementById("soruBaslikInput");
+    const detayKutusu = document.getElementById("soruDetay");
+    const karakterSayac = document.getElementById("karakterSayac");
+
+    if (adresParametreleri.get("baslik")) {
+        baslikKutusu.value = adresParametreleri.get("baslik");
+    }
+
+    detayKutusu.addEventListener("input", function () {
+        karakterSayac.textContent = detayKutusu.value.length;
+    });
+
+    soruFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(soruFormu) == false) {
+            return;
+        }
+
+        const kategoriSecimi = document.getElementById("soruKategori");
+        const sorular = veriOku("askme_sorular", varsayilanSorular);
+        sorular.unshift({
+            id: Date.now(),
+            baslik: baslikKutusu.value,
+            kategori: kategoriSecimi.options[kategoriSecimi.selectedIndex].text,
+            yazar: "Ziyaretçi",
+            tarih: bugununTarihi(),
+            cevap: 0,
+            durum: "Onay Bekliyor"
+        });
+        veriKaydet("askme_sorular", sorular);
+
+        const mesaj = document.getElementById("soruMesaj");
+        mesaj.innerHTML = `<i class="bi bi-check-circle me-1"></i>"<strong>${temizle(baslikKutusu.value)}</strong>" başlıklı sorunuz yayınlandı! Moderatör onayından sonra listede görünecek.`;
+        mesaj.classList.remove("d-none");
+        soruFormu.reset();
+        karakterSayac.textContent = 0;
+    });
+}
+
+
+const iletisimFormu = document.getElementById("iletisimFormu");
+
+if (iletisimFormu) {
+    iletisimFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(iletisimFormu) == false) {
+            return;
+        }
+
+        const tur = document.querySelector("input[name=konuTuru]:checked").value;
+        const ad = document.getElementById("iletisimAd").value;
+        const eposta = document.getElementById("iletisimEposta").value;
+        const telefon = document.getElementById("iletisimTelefon").value;
+        const konu = document.getElementById("iletisimKonu").value;
+        const mesaj = document.getElementById("iletisimMesaj").value;
+
+        let temsilciAdi = "Zeynep Arslan";
+        let temsilciEposta = "zeynep@askme.com";
+        if (tur == "Öneri") {
+            temsilciAdi = "Ayşe Demir";
+            temsilciEposta = "ayse@askme.com";
+        } else if (tur == "Bilgi Talebi") {
+            temsilciAdi = "Mehmet Kaya";
+            temsilciEposta = "mehmet@askme.com";
+        }
+
+        const takipNo = String(Math.floor(Math.random() * 900000) + 100000);
+
+        const mesajlar = veriOku("askme_mesajlar", varsayilanMesajlar);
+        mesajlar.unshift({
+            id: Date.now(),
+            ad: ad,
+            eposta: eposta,
+            telefon: telefon,
+            tur: tur,
+            konu: konu,
+            mesaj: mesaj,
+            temsilci: temsilciAdi,
+            tarih: bugununTarihi(),
+            takip: takipNo,
+            durum: "Yeni"
+        });
+        veriKaydet("askme_mesajlar", mesajlar);
+
+        const sonuc = document.getElementById("iletisimSonuc");
+        sonuc.innerHTML = `<i class="bi bi-check-circle me-1"></i>${tur} kaydınız <strong>${temsilciAdi}</strong> adlı müşteri temsilcimize iletildi. Takip numaranız: <strong>#${takipNo}</strong>`;
+        sonuc.classList.remove("d-none");
+
+        const epostaKonusu = "[" + tur + "] " + konu;
+        const epostaMetni = "Ad Soyad: " + ad + "\nE-posta: " + eposta + "\nTelefon: " + (telefon || "-") + "\n\n" + mesaj;
+        window.location.href = "mailto:" + temsilciEposta + "?subject=" + encodeURIComponent(epostaKonusu) + "&body=" + encodeURIComponent(epostaMetni);
+
+        iletisimFormu.reset();
+    });
+}
+
+
+for (const buton of document.querySelectorAll(".sifre-goster")) {
+    buton.addEventListener("click", function () {
+        const sifreKutusu = document.getElementById(buton.dataset.hedef);
+        if (sifreKutusu.type == "password") {
+            sifreKutusu.type = "text";
+            buton.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            sifreKutusu.type = "password";
+            buton.innerHTML = '<i class="bi bi-eye"></i>';
+        }
+    });
+}
+
+
+const girisFormu = document.getElementById("girisFormu");
+
+if (girisFormu) {
+    girisFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(girisFormu) == false) {
+            return;
+        }
+        const sonuc = document.getElementById("girisSonuc");
+        sonuc.textContent = "Giriş başarılı! Ana sayfaya yönlendiriliyorsunuz...";
+        sonuc.classList.remove("d-none");
+        setTimeout(function () {
+            window.location.href = "index.html";
+        }, 1500);
+    });
+
+    const sifreFormu = document.getElementById("sifreFormu");
+    sifreFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(sifreFormu) == false) {
+            return;
+        }
+        const sonuc = document.getElementById("sifreSonuc");
+        sonuc.textContent = "Sıfırlama bağlantısı e-posta adresinize gönderildi.";
+        sonuc.classList.remove("d-none");
+        sifreFormu.reset();
+    });
+}
+
+
+const kayitFormu = document.getElementById("kayitFormu");
+
+if (kayitFormu) {
+    const sifre1 = document.getElementById("kayitSifre");
+    const sifre2 = document.getElementById("kayitSifre2");
+    const gucBar = document.getElementById("sifreGucBar");
+    const gucYazi = document.getElementById("sifreGucYazi");
+
+    function sifreleriKarsilastir() {
+        if (sifre2.value != "" && sifre1.value == sifre2.value) {
+            sifre2.setCustomValidity("");
+        } else {
+            sifre2.setCustomValidity("Şifreler aynı değil");
+        }
+    }
+
+    function sifreGucunuGoster() {
+        const sifre = sifre1.value;
+        let puan = 0;
+
+        if (sifre.length >= 6) puan++;
+        if (sifre.length >= 10) puan++;
+        if (/[A-Z]/.test(sifre) && /[a-z]/.test(sifre)) puan++;
+        if (/[0-9]/.test(sifre)) puan++;
+        if (/[^A-Za-z0-9]/.test(sifre)) puan++;
+
+        const yazilar = ["Çok zayıf", "Zayıf", "Orta", "İyi", "Güçlü", "Çok güçlü"];
+        const renkler = ["bg-danger", "bg-danger", "bg-warning", "bg-info", "bg-success", "bg-success"];
+
+        if (sifre == "") {
             gucBar.style.width = "0%";
             gucYazi.textContent = "Şifre gücü";
-            sifreEslesme();
-        });
+        } else {
+            gucBar.style.width = Math.max(puan * 20, 10) + "%";
+            gucBar.className = "progress-bar " + renkler[puan];
+            gucYazi.textContent = "Şifre gücü: " + yazilar[puan];
+        }
     }
 
-    var girisFormu = document.getElementById("sidebarGiris");
-    if (girisFormu) {
-        formKontrol(girisFormu, function () {
-            var mesaj = document.getElementById("girisMesaj");
-            mesaj.textContent = "Hoş geldin, " + document.getElementById("kullaniciAdi").value + "! Giriş başarılı.";
-            mesaj.classList.remove("d-none");
-            girisFormu.reset();
-        });
-    }
+    sifre1.addEventListener("input", function () {
+        sifreGucunuGoster();
+        sifreleriKarsilastir();
+    });
+    sifre2.addEventListener("input", sifreleriKarsilastir);
+    sifreleriKarsilastir();
 
-    var yukariButon = document.getElementById("yukariCik");
-    if (yukariButon) {
-        window.addEventListener("scroll", function () {
-            yukariButon.classList.toggle("goster", window.scrollY > 400);
-        });
-        yukariButon.addEventListener("click", function () {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-    }
+    kayitFormu.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(kayitFormu) == false) {
+            return;
+        }
+        const kullaniciAdi = document.getElementById("kayitKullanici").value;
+        const sonuc = document.getElementById("kayitSonuc");
+        sonuc.innerHTML = `<i class="bi bi-check-circle me-1"></i>Kayıt başarılı! Hoş geldin <strong>${temizle(kullaniciAdi)}</strong>. <a href="giris.html" class="alert-link">Giriş yap</a>`;
+        sonuc.classList.remove("d-none");
+        kayitFormu.reset();
+        sifreGucunuGoster();
+        sifreleriKarsilastir();
+    });
+}
 
-    var yil = document.getElementById("yil");
-    if (yil) {
-        yil.textContent = new Date().getFullYear();
-    }
-});
+
+const sidebarGiris = document.getElementById("sidebarGiris");
+
+if (sidebarGiris) {
+    sidebarGiris.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (formuKontrolEt(sidebarGiris) == false) {
+            return;
+        }
+        const mesaj = document.getElementById("girisMesaj");
+        mesaj.textContent = "Hoş geldin, " + document.getElementById("kullaniciAdi").value + "! Giriş başarılı.";
+        mesaj.classList.remove("d-none");
+        sidebarGiris.reset();
+    });
+}
+
+
+const yukariButon = document.getElementById("yukariCik");
+
+if (yukariButon) {
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 400) {
+            yukariButon.classList.add("goster");
+        } else {
+            yukariButon.classList.remove("goster");
+        }
+    });
+
+    yukariButon.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+
+const yilYazisi = document.getElementById("yil");
+
+if (yilYazisi) {
+    yilYazisi.textContent = new Date().getFullYear();
+}

@@ -1,0 +1,389 @@
+:root {
+  --primary: #ff7361;
+  --primary-dark: #af4132;
+  --topbar: #2f3239;
+  --dark: #222629;
+  --light-gray: #eaeaeb;
+  --bg: #f3f3f3;
+  --text-muted: #848991;
+  --sidebar-genislik: 250px;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.admin-sidebar {
+  background-color: var(--topbar) !important;
+  color: #ddd;
+}
+
+@media (min-width: 992px) {
+  .admin-sidebar {
+    width: var(--sidebar-genislik);
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+  }
+}
+
+.admin-sidebar .offcanvas-header {
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: 1.25rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  text-decoration: none;
+  color: #fff;
+}
+
+.admin-logo img {
+  max-height: 30px;
+}
+
+.admin-logo span {
+  font-size: .7rem;
+  background-color: var(--primary);
+  padding: .1rem .45rem;
+  border-radius: .25rem;
+}
+
+.admin-menu {
+  padding: 1rem .75rem;
+}
+
+.admin-menu small {
+  display: block;
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+  padding: .75rem .75rem .35rem;
+}
+
+.admin-menu .nav-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #ddd;
+  padding: .6rem .75rem;
+  border-radius: .4rem;
+  margin-bottom: .15rem;
+}
+
+.admin-menu .nav-link:hover {
+  background-color: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+
+.admin-menu .nav-link.active {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.admin-menu .badge {
+  margin-left: auto;
+  background-color: var(--primary-dark);
+}
+
+.admin-menu .nav-link.active .badge {
+  background-color: #fff;
+  color: var(--primary-dark);
+}
+
+.admin-main {
+  min-width: 0;
+}
+
+.admin-topbar {
+  background-color: #fff;
+  padding: .75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.admin-topbar h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.admin-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.admin-content {
+  padding: 1.5rem;
+}
+
+.panel-kart {
+  background-color: #fff;
+  border-radius: .5rem;
+  box-shadow: 0 0 13px -3px rgba(0, 0, 0, .15);
+  padding: 1.25rem;
+  height: 100%;
+}
+
+.panel-kart-baslik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  border-bottom: 2px solid var(--light-gray);
+  padding-bottom: .75rem;
+  margin-bottom: 1rem;
+}
+
+.panel-kart-baslik h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: #fff;
+  padding: 1.25rem;
+  border-radius: .5rem;
+  box-shadow: 0 0 13px -3px rgba(0, 0, 0, .15);
+  height: 100%;
+  border-left: 4px solid var(--primary);
+}
+
+.stat-card strong {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.stat-icon {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: .5rem;
+  background-color: rgba(255, 115, 97, .15);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.btn-ana {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.btn-ana:hover,
+.btn-ana:focus {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: #fff;
+}
+
+.btn-cerceve {
+  color: var(--primary-dark);
+  border: 1px solid var(--primary);
+}
+
+.btn-cerceve:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 .2rem rgba(255, 115, 97, .2);
+}
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.filter-btn {
+  background-color: var(--light-gray);
+  color: var(--dark);
+  border-radius: 2rem;
+  padding: .3rem 1rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.table th {
+  font-size: .8rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.islem-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bg-kampanya {
+  background-color: var(--primary);
+}
+
+.bg-duyuru {
+  background-color: var(--topbar);
+}
+
+.bg-etkinlik {
+  background-color: #0d6efd;
+}
+
+.bg-firsat {
+  background-color: #198754;
+}
+
+.ek-ikon {
+  font-size: 1.1rem;
+  margin-right: .15rem;
+}
+
+.ek-ikon.pdf {
+  color: #dc3545;
+}
+
+.ek-ikon.doc {
+  color: #0d6efd;
+}
+
+.ek-ikon.img {
+  color: #198754;
+}
+
+.dosya-alani {
+  border: 2px dashed var(--light-gray);
+  border-radius: .5rem;
+  padding: 1rem;
+  height: 100%;
+}
+
+.dosya-alani i.buyuk {
+  font-size: 1.6rem;
+}
+
+.onizleme {
+  max-height: 120px;
+  border-radius: .4rem;
+  object-fit: cover;
+}
+
+.hizmet-kart img {
+  height: 160px;
+  object-fit: cover;
+}
+
+.mesaj-satir {
+  cursor: pointer;
+}
+
+.mesaj-satir.yeni td {
+  font-weight: 600;
+}
+
+.mini-liste li {
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+  padding: .65rem 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+.mini-liste li:last-child {
+  border-bottom: none;
+}
+
+.mini-ikon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grafik-kutu {
+  position: relative;
+  height: 260px;
+}
+
+.grafik-pasta {
+  height: 300px;
+}
+
+.modal-header-custom {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.giris-sayfa {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--topbar);
+  padding: 1rem;
+}
+
+.giris-kart {
+  background-color: #fff;
+  width: 100%;
+  max-width: 400px;
+  padding: 2.5rem 2rem;
+  border-radius: .75rem;
+  border-top: 4px solid var(--primary);
+}
+
+.giris-kart .logo-kutu {
+  background-color: var(--topbar);
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ffbf47;
+  outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+  .admin-content {
+    padding: 1rem;
+  }
+
+  .admin-topbar {
+    padding: .75rem 1rem;
+  }
+}

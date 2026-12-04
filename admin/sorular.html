@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Soru Yönetimi | Ask Me Yönetim</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="d-lg-flex">
+        <aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminMenu" aria-labelledby="adminMenuBaslik">
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="index.html" class="admin-logo" id="adminMenuBaslik">
+                    <img src="../images/logo.png" alt="Ask Me">
+                    <span>Yönetim</span>
+                </a>
+                <button type="button" class="btn-close btn-close-white me-3 d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminMenu" aria-label="Menüyü kapat"></button>
+            </div>
+            <nav class="admin-menu" aria-label="Yönetim menüsü">
+                <small>Genel</small>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i>Panel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="duyurular.html"><i class="bi bi-megaphone"></i>Duyurular</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hizmetler.html"><i class="bi bi-collection"></i>Hizmetler</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="sorular.html"><i class="bi bi-question-circle"></i>Sorular<span class="badge rounded-pill d-none" id="menuSoruSayi">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="mesajlar.html"><i class="bi bi-envelope"></i>Mesajlar<span class="badge rounded-pill d-none" id="menuMesajSayi">0</span></a></li>
+                </ul>
+                <small>Site</small>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="../index.html" target="_blank"><i class="bi bi-box-arrow-up-right"></i>Siteyi Görüntüle</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../istatistikler.html" target="_blank"><i class="bi bi-bar-chart"></i>İstatistikler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="giris.html"><i class="bi bi-box-arrow-left"></i>Çıkış Yap</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="admin-main flex-grow-1">
+            <header class="admin-topbar">
+                <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMenu" aria-controls="adminMenu" aria-label="Menüyü aç"><i class="bi bi-list fs-5"></i></button>
+                <h1>Soru Yönetimi</h1>
+                <div class="ms-auto d-flex align-items-center gap-2">
+                    <a href="sorular.html" class="btn btn-light position-relative" aria-label="Bildirimler">
+                        <i class="bi bi-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="zilSayi">0</span>
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-light d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="../images/avatar.png" class="rounded-circle admin-avatar" alt="">
+                            <span class="d-none d-sm-inline small fw-semibold">Admin</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-muted">admin@askme.com</span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="veriSifirla"><i class="bi bi-arrow-counterclockwise me-2"></i>Örnek verilere dön</a></li>
+                            <li><a class="dropdown-item" href="giris.html"><i class="bi bi-box-arrow-left me-2"></i>Çıkış Yap</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="panel-kart">
+                    <div class="panel-kart-baslik flex-wrap">
+                        <div class="d-flex flex-wrap gap-2" id="soruFiltre">
+                            <button type="button" class="btn btn-sm filter-btn active" data-durum="Tümü">Tümü <span class="sayi badge bg-light text-dark">0</span></button>
+                            <button type="button" class="btn btn-sm filter-btn" data-durum="Onay Bekliyor">Onay Bekleyen <span class="sayi badge bg-light text-dark">0</span></button>
+                            <button type="button" class="btn btn-sm filter-btn" data-durum="Yayında">Yayında <span class="sayi badge bg-light text-dark">0</span></button>
+                            <button type="button" class="btn btn-sm filter-btn" data-durum="Çözüldü">Çözüldü <span class="sayi badge bg-light text-dark">0</span></button>
+                        </div>
+                        <div class="input-group input-group-sm" style="max-width: 260px">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="search" class="form-control" id="soruAra" placeholder="Başlık veya yazar..." aria-label="Sorularda ara">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Başlık</th>
+                                    <th scope="col" class="d-none d-md-table-cell">Kategori</th>
+                                    <th scope="col" class="d-none d-lg-table-cell">Yazar</th>
+                                    <th scope="col" class="d-none d-lg-table-cell">Tarih</th>
+                                    <th scope="col" class="d-none d-sm-table-cell">Cevap</th>
+                                    <th scope="col">Durum</th>
+                                    <th scope="col" class="text-end">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="soruTablo"></tbody>
+                        </table>
+                    </div>
+                    <p class="text-muted text-center py-3 mb-0 d-none" id="soruBos">Soru bulunamadı.</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="silModalBaslik" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+                    <h5 class="fw-bold mt-2" id="silModalBaslik">Emin misiniz?</h5>
+                    <p class="small text-muted mb-4" id="silMetin"></p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                        <button type="button" class="btn btn-danger" id="silOnayla">Evet, devam et</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimKap"></div>
+
+    <script src="../bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/veri.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

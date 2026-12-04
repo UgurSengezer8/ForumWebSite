@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ask Me - Soru sor, cevap bul. Yazılım ve tasarım topluluğu.">
+    <title>Sayılarla Ask Me | Ask Me</title>
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container-fluid top-secion py-2">
+        <div class="container">
+            <div class="row align-items-center g-2">
+                <div class="col-md-6">
+                    <ul class="nav top-links justify-content-center justify-content-md-start">
+                        <li class="nav-item">
+                            <a class="nav-link" href="iletisim.html"><i class="bi bi-envelope me-1"></i>İletişim</a>
+                        </li>
+                        <div class="vr"></div>
+                        <li class="nav-item">
+                            <a class="nav-link" href="iletisim.html#sikayet-oneri"><i class="bi bi-headset me-1"></i>Destek</a>
+                        </li>
+                        <div class="vr"></div>
+                        <li class="nav-item">
+                            <a class="nav-link" href="blog.html"><i class="bi bi-journal-text me-1"></i>Blog</a>
+                        </li>
+                        <div class="vr"></div>
+                        <li class="nav-item">
+                            <a class="nav-link" href="giris.html"><i class="bi bi-person me-1"></i>Giriş Yap</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <form class="d-flex justify-content-md-end" role="search">
+                        <div class="input-group top-search">
+                            <input class="form-control" type="search" placeholder="Ara..." aria-label="Sitede ara">
+                            <button class="btn px-4 searchButton" type="submit" aria-label="Ara">
+                                <i class="bi bi-search text-white"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="container-fluid topbar sticky-top">
+        <div class="container">
+            <nav class="navbar navbar-expand-xl navbar-dark py-3">
+                <a class="navbar-brand" href="index.html">
+                    <img src="images/logo.png" alt="Ask Me - You Ask, We Answer">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="anaMenu">
+                    <ul class="navbar-nav ms-auto main-menu">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Sorular</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="kategori.html">Tüm Kategoriler</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=html">HTML</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=css">CSS</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=javascript">JavaScript</a></li>
+                                <li><a class="dropdown-item" href="kategori.html?k=bootstrap">Bootstrap</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="soru-sor.html"><i class="bi bi-pencil-square me-1"></i>Soru Sor</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hizmetlerimiz</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="hizmet-detay.html?id=web">Web Geliştirme Desteği</a></li>
+                                <li><a class="dropdown-item" href="hizmet-detay.html?id=tasarim">UI/UX Tasarım Danışmanlığı</a></li>
+                                <li><a class="dropdown-item" href="hizmet-detay.html?id=mentorluk">Birebir Mentorluk</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Birimlerimiz</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="birimler.html#moderasyon">Moderasyon Ekibi</a></li>
+                                <li><a class="dropdown-item" href="birimler.html#destek">Teknik Destek</a></li>
+                                <li><a class="dropdown-item" href="birimler.html#egitim">Eğitim ve İçerik</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="hakkimizda.html">Hakkımızda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="misyon-vizyon.html">Misyon-Vizyon</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="istatistikler.html">İstatistikler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="iletisim.html">İletişim</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <section class="container-fluid top-secion page-header">
+        <div class="container py-4 text-light d-md-flex justify-content-between align-items-center">
+            <h1 class="h3 fw-bold mb-2 mb-md-0" id="sayfaBasligi">Sayılarla Ask Me</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active" aria-current="page" id="sayfaYolu">Sayılarla Ask Me</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="container py-5">
+        <div class="row g-4 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-question-circle-fill"></i></div>
+                    <div>
+                        <strong class="d-block">1.284</strong>
+                        <span class="text-muted small">Toplam Soru</span>
+                        <small class="d-block text-success"><i class="bi bi-arrow-up-short"></i>+48 bu ay</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-chat-dots-fill"></i></div>
+                    <div>
+                        <strong class="d-block">5.917</strong>
+                        <span class="text-muted small">Toplam Cevap</span>
+                        <small class="d-block text-success"><i class="bi bi-arrow-up-short"></i>+212 bu ay</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <div>
+                        <strong class="d-block">3.460</strong>
+                        <span class="text-muted small">Kayıtlı Üye</span>
+                        <small class="d-block text-success"><i class="bi bi-arrow-up-short"></i>+95 bu ay</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+                    <div>
+                        <strong class="d-block">%78</strong>
+                        <span class="text-muted small">Çözülme Oranı</span>
+                        <small class="d-block text-success"><i class="bi bi-arrow-up-short"></i>+3 puan</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="widget h-100 mb-0">
+                    <h2 class="widget-title">Aylık Soru Sayısı (2026)</h2>
+                    <div data-grafik="bar" data-seri="Soru sayısı" data-degerler="62,58,75,81,69,54,47,52,98,121,134,48" data-etiketler="Oca,Şub,Mar,Nis,May,Haz,Tem,Ağu,Eyl,Eki,Kas,Ara"></div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="widget h-100 mb-0">
+                    <h2 class="widget-title">Kategorilere Göre Sorular</h2>
+                    <div data-grafik="pasta" data-seri="Soru" data-degerler="260,228,428,157,119,92" data-etiketler="HTML,CSS,JavaScript,Bootstrap,Mobil,Tasarım"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-lg-7">
+                <div class="widget h-100 mb-0">
+                    <h2 class="widget-title">Üye Sayısı Artışı</h2>
+                    <div data-grafik="cizgi" data-seri="Üye sayısı" data-degerler="1200,1650,2100,2480,2900,3150,3460" data-etiketler="2023/1,2023/2,2024/1,2024/2,2025/1,2025/2,2026/1"></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="widget h-100 mb-0">
+                    <h2 class="widget-title">Kategorilere Göre Çözülme Oranı</h2>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>HTML</span><strong>%84</strong></div>
+                        <div class="progress" role="progressbar" aria-label="HTML çözülme oranı" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar progress-custom" style="width: 84%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>CSS</span><strong>%79</strong></div>
+                        <div class="progress" role="progressbar" aria-label="CSS çözülme oranı" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar progress-custom" style="width: 79%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>JavaScript</span><strong>%71</strong></div>
+                        <div class="progress" role="progressbar" aria-label="JavaScript çözülme oranı" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar progress-custom" style="width: 71%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>Bootstrap</span><strong>%88</strong></div>
+                        <div class="progress" role="progressbar" aria-label="Bootstrap çözülme oranı" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar progress-custom" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>Mobil</span><strong>%62</strong></div>
+                        <div class="progress" role="progressbar" aria-label="Mobil çözülme oranı" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar progress-custom" style="width: 62%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1"><span>Tasarım</span><strong>%66</strong></div>
+                        <div class="progress" role="progressbar" aria-label="Tasarım çözülme oranı" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar progress-custom" style="width: 66%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="widget">
+            <h2 class="widget-title">En Aktif Üyeler</h2>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Üye</th>
+                            <th scope="col">Rütbe</th>
+                            <th scope="col">Cevap</th>
+                            <th scope="col">Puan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                            <tr>
+                                <td><span class="rank-badge">1</span></td>
+                                <td><img src="images/avatar.png" class="rounded-circle me-2" width="32" height="32" alt="">Ahmet Yılmaz</td>
+                                <td><span class="user-rank">Uzman</span></td>
+                                <td>148</td>
+                                <td class="fw-bold">1206</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-badge">2</span></td>
+                                <td><img src="images/avatar.png" class="rounded-circle me-2" width="32" height="32" alt="">Mehmet Kaya</td>
+                                <td><span class="user-rank">Uzman</span></td>
+                                <td>121</td>
+                                <td class="fw-bold">984</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-badge">3</span></td>
+                                <td><img src="images/avatar.png" class="rounded-circle me-2" width="32" height="32" alt="">Ayşe Demir</td>
+                                <td><span class="user-rank">Usta</span></td>
+                                <td>96</td>
+                                <td class="fw-bold">731</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-badge">4</span></td>
+                                <td><img src="images/avatar.png" class="rounded-circle me-2" width="32" height="32" alt="">Zeynep Arslan</td>
+                                <td><span class="user-rank">Usta</span></td>
+                                <td>77</td>
+                                <td class="fw-bold">615</td>
+                            </tr>
+                            <tr>
+                                <td><span class="rank-badge">5</span></td>
+                                <td><img src="images/avatar.png" class="rounded-circle me-2" width="32" height="32" alt="">Can Öz</td>
+                                <td><span class="user-rank">Çaylak</span></td>
+                                <td>45</td>
+                                <td class="fw-bold">402</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="container-fluid footer-search py-5">
+        <div class="container">
+            <form role="search">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
+                    <input type="search" class="form-control" placeholder="Ara..." aria-label="Sorularda ara">
+                    <button class="btn searchButton text-white px-4" type="submit" aria-label="Ara"><i class="bi bi-search"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container-fluid footer-part py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>Neredeyiz?</h4>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi adipiscing gravida odio, sit amet suscipit risus ultrices eu.</p>
+                        <h4>Adres</h4>
+                        <p><i class="bi bi-geo-alt-fill me-1"></i>Umuttepe Kampüsü, İzmit / Kocaeli</p>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>Hızlı Bağlantılar</h4>
+                        <ul class="list-unstyled footer-links">
+                            <li><a href="index.html"><i class="bi bi-dash"></i> Ana Sayfa</a></li>
+                            <li><a href="soru-sor.html"><i class="bi bi-dash"></i> Soru Sor</a></li>
+                            <li><a href="kategori.html"><i class="bi bi-dash"></i> Sorular</a></li>
+                            <li><a href="hakkimizda.html"><i class="bi bi-dash"></i> Hakkımızda</a></li>
+                            <li><a href="misyon-vizyon.html"><i class="bi bi-dash"></i> Misyon-Vizyon</a></li>
+                            <li><a href="duyurular.html"><i class="bi bi-dash"></i> Duyurular</a></li>
+                            <li><a href="istatistikler.html"><i class="bi bi-dash"></i> Sayılarla Ask Me</a></li>
+                            <li><a href="iletisim.html"><i class="bi bi-dash"></i> İletişim</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>İletişim</h4>
+                        <ul class="list-unstyled footer-contact">
+                            <li><i class="bi bi-telephone-fill"></i><a href="tel:02620000000">0262 000 00 00</a></li>
+                                                        <li><i class="bi bi-envelope-fill"></i><a href="mailto:info@askme.com">info@askme.com</a></li>
+                            <li><i class="bi bi-clock-fill"></i>09:00 - 18:00</li>
+                        </ul>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <h4>Web Tasarım</h4>
+                        <p class="mb-1">Uğur Şengezer</p>
+                        <p class="mb-1">Öğrenci No: 241307082</p>
+                        <p><a href="mailto:241307082@kocaeli.edu.tr">241307082@kocaeli.edu.tr</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container-fluid footer-social py-3">
+            <div class="container">
+                <div class="row align-items-center g-2">
+                    <div class="col-md-6 text-center text-md-start">
+                        <p class="mb-0">&copy; <span id="yil">2026</span> Ask Me | Tüm hakları saklıdır | <a href="admin/giris.html" class="text-reset">Yönetim Paneli</a></p>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end social-icons">
+                        <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button type="button" class="btn back-to-top" id="yukariCik" aria-label="Sayfanın başına dön"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/veri.js"></script>
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/grafik.js"></script>
+</body>
+</html>

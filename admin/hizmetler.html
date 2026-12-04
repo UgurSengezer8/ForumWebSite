@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Hizmet Yönetimi | Ask Me Yönetim</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="d-lg-flex">
+        <aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="adminMenu" aria-labelledby="adminMenuBaslik">
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="index.html" class="admin-logo" id="adminMenuBaslik">
+                    <img src="../images/logo.png" alt="Ask Me">
+                    <span>Yönetim</span>
+                </a>
+                <button type="button" class="btn-close btn-close-white me-3 d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#adminMenu" aria-label="Menüyü kapat"></button>
+            </div>
+            <nav class="admin-menu" aria-label="Yönetim menüsü">
+                <small>Genel</small>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-speedometer2"></i>Panel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="duyurular.html"><i class="bi bi-megaphone"></i>Duyurular</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="hizmetler.html"><i class="bi bi-collection"></i>Hizmetler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sorular.html"><i class="bi bi-question-circle"></i>Sorular<span class="badge rounded-pill d-none" id="menuSoruSayi">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="mesajlar.html"><i class="bi bi-envelope"></i>Mesajlar<span class="badge rounded-pill d-none" id="menuMesajSayi">0</span></a></li>
+                </ul>
+                <small>Site</small>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="../index.html" target="_blank"><i class="bi bi-box-arrow-up-right"></i>Siteyi Görüntüle</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../istatistikler.html" target="_blank"><i class="bi bi-bar-chart"></i>İstatistikler</a></li>
+                    <li class="nav-item"><a class="nav-link" href="giris.html"><i class="bi bi-box-arrow-left"></i>Çıkış Yap</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="admin-main flex-grow-1">
+            <header class="admin-topbar">
+                <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMenu" aria-controls="adminMenu" aria-label="Menüyü aç"><i class="bi bi-list fs-5"></i></button>
+                <h1>Hizmet Yönetimi</h1>
+                <div class="ms-auto d-flex align-items-center gap-2">
+                    <a href="sorular.html" class="btn btn-light position-relative" aria-label="Bildirimler">
+                        <i class="bi bi-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="zilSayi">0</span>
+                    </a>
+                    <div class="dropdown">
+                        <button class="btn btn-light d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="../images/avatar.png" class="rounded-circle admin-avatar" alt="">
+                            <span class="d-none d-sm-inline small fw-semibold">Admin</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><span class="dropdown-item-text small text-muted">admin@askme.com</span></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="veriSifirla"><i class="bi bi-arrow-counterclockwise me-2"></i>Örnek verilere dön</a></li>
+                            <li><a class="dropdown-item" href="giris.html"><i class="bi bi-box-arrow-left me-2"></i>Çıkış Yap</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <p class="text-muted mb-0"><span id="hizmetSayisi">0</span> hizmet listeleniyor. Slider'da gösterilenler ana sayfada tanıtılır.</p>
+                    <button type="button" class="btn btn-ana" id="yeniHizmetBtn"><i class="bi bi-plus-lg me-1"></i>Yeni Hizmet</button>
+                </div>
+                <div class="row g-3" id="hizmetKartlari"></div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal fade" id="hizmetModal" tabindex="-1" aria-labelledby="hizmetModalBaslik" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title" id="hizmetModalBaslik">Yeni Hizmet Ekle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                </div>
+                <form id="hizmetFormu" novalidate>
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label for="hizmetAd" class="form-label">Hizmet Adı <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="hizmetAd" required minlength="3">
+                                <div class="invalid-feedback">Hizmet adı girin.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="hizmetKategori" class="form-label">Kategori <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="hizmetKategori" required list="kategoriOneri">
+                                <datalist id="kategoriOneri">
+                                    <option value="Yazılım">
+                                    <option value="Tasarım">
+                                    <option value="Kariyer">
+                                </datalist>
+                                <div class="invalid-feedback">Kategori girin.</div>
+                            </div>
+                            <div class="col-6">
+                                <label for="hizmetFiyat" class="form-label">Ücret <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="hizmetFiyat" required pattern="[0-9.,]+ ?₺?" placeholder="299 ₺">
+                                <div class="invalid-feedback">Örnek: 299 ₺</div>
+                            </div>
+                            <div class="col-6">
+                                <label for="hizmetPeriyot" class="form-label">Periyot</label>
+                                <select class="form-select" id="hizmetPeriyot">
+                                    <option value="/ ay">Aylık</option>
+                                    <option value="/ proje">Proje başı</option>
+                                    <option value="/ saat">Saatlik</option>
+                                    <option value="">Tek seferlik</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="hizmetOzellik" class="form-label">Özellikler <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="hizmetOzellik" rows="4" required placeholder="Her satıra bir özellik yazın"></textarea>
+                                <div class="invalid-feedback">En az bir özellik yazın.</div>
+                            </div>
+                            <div class="col-md-8">
+                                <label for="hizmetKapak" class="form-label">Kapak Görseli</label>
+                                <input type="file" class="form-control" id="hizmetKapak" accept="image/*">
+                                <div class="form-text">Önizleme için. Sunucu olmadığından dosya kaydedilmez.</div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <img src="" alt="Kapak önizleme" class="onizleme w-100 d-none" id="kapakOnizleme">
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="hizmetSlider" checked>
+                                    <label class="form-check-label" for="hizmetSlider">Ana sayfa slider'ında göster</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                        <button type="submit" class="btn btn-ana">Kaydet</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="silModal" tabindex="-1" aria-labelledby="silModalBaslik" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0">
+                <div class="modal-body text-center p-4">
+                    <i class="bi bi-exclamation-triangle-fill text-danger fs-1"></i>
+                    <h5 class="fw-bold mt-2" id="silModalBaslik">Emin misiniz?</h5>
+                    <p class="small text-muted mb-4" id="silMetin"></p>
+                    <div class="d-flex gap-2 justify-content-center">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                        <button type="button" class="btn btn-danger" id="silOnayla">Evet, devam et</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="bildirimKap"></div>
+
+    <script src="../bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/veri.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
